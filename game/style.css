@@ -1,0 +1,65 @@
+:root {
+  --ink: #f4eedd;
+  --panel: #23201a;
+  --panel2: #322d23;
+  --gold: #f2c14e;
+  --ember: #ff8a5c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #241d16, #171310);
+  color: var(--ink);
+  min-height: 100vh;
+}
+header { text-align: center; padding: 14px 12px 4px; }
+header h1 { margin: 0; font-size: 34px; letter-spacing: 0.5px; color: #ffe9a8; }
+.tag { margin: 4px 0 10px; opacity: 0.85; }
+main {
+  display: flex; gap: 16px; justify-content: center; align-items: flex-start;
+  padding: 6px 14px 14px; flex-wrap: wrap;
+}
+.stage { max-width: 756px; }
+canvas#board {
+  width: min(756px, 96vw); height: auto; display: block;
+  border-radius: 14px; border: 3px solid #57492e;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
+  touch-action: none; cursor: pointer; user-select: none;
+}
+#message {
+  margin-top: 10px; padding: 11px 16px; min-height: 46px;
+  background: var(--panel); border: 1px solid #57492e; border-radius: 10px;
+  font-size: 17.5px; text-align: center;
+}
+.controls { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.controls button {
+  flex: 1; padding: 11px 8px; border-radius: 10px; cursor: pointer;
+  background: var(--panel2); color: var(--ink); border: 2px solid #6b5a38;
+  font-size: 15.5px; font-weight: 600;
+}
+.controls button:hover:not(:disabled) { border-color: var(--gold); }
+.controls button:disabled { opacity: 0.42; cursor: default; }
+#endbtn { background: #5a3a22; border-color: var(--ember); }
+#nextbtn { background: #2e5c28; border-color: #7fd86a; flex-basis: 100%; }
+.panel {
+  width: 322px; background: var(--panel); border: 1px solid #57492e;
+  border-radius: 14px; padding: 14px 16px;
+}
+.panel h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--gold); margin: 16px 0 8px; }
+.stat {
+  display: flex; justify-content: space-between; gap: 8px;
+  padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,0.12); font-size: 15px;
+}
+.cardhead { font-size: 18px; margin-bottom: 6px; }
+.cardgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; font-size: 14.5px; }
+.cardgrid span { background: var(--panel2); border-radius: 7px; padding: 5px 7px; text-align: center; }
+.dim { opacity: 0.78; font-size: 14px; line-height: 1.45; }
+#log {
+  height: 168px; overflow-y: auto; background: rgba(0,0,0,0.32);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 9px;
+  padding: 8px 11px; font-size: 13.8px; line-height: 1.55;
+}
+.help { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55; opacity: 0.92; }
+footer { text-align: center; padding: 4px 12px 18px; opacity: 0.65; font-size: 13.5px; }
+code { background: rgba(255,255,255,0.12); padding: 1px 5px; border-radius: 4px; }
