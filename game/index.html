@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Banner — turn-based tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🔥🛡️ Ember Banner</h1>
+  <p class="tag">Five heroes, three battles, one banner. Out-think the horde, tile by tile.</p>
+</header>
+<main>
+  <section class="stage">
+    <canvas id="board" width="756" height="588" aria-label="Tactics battle grid"></canvas>
+    <div id="message" role="status"></div>
+    <div class="controls">
+      <button id="endbtn">⏭️ End Turn (Enter)</button>
+      <button id="waitbtn">⏸️ Wait (W)</button>
+      <button id="restartbtn">↻ Restart battle (R)</button>
+      <button id="nextbtn" style="display:none">▶ Next battle (N)</button>
+    </div>
+  </section>
+  <aside class="panel">
+    <div id="stats"></div>
+    <h2>Unit</h2>
+    <div id="card"></div>
+    <h2>Battle log</h2>
+    <div id="log"></div>
+    <h2>How to play</h2>
+    <ul class="help">
+      <li>Click a <b>blue hero</b>, then a <b>blue tile</b> to move, then a <b>red foe</b> to attack — or attack first.</li>
+      <li>Defenders <b>counterattack</b> if you are in their range. Archers cannot hit adjacent foes.</li>
+      <li>🌲 Forest: +1 def, 20% evade · ⛰️ Hill: +1 def, archers +1 range · 🏰 Fort: +2 def, heals 3 · 🌊 River blocks.</li>
+      <li>✨ Mira the Cleric heals allies instead of attacking. Enemies hunt your cleric and mage first!</li>
+      <li>Win all <b>3 battles</b>. Score rewards kills, survivors and speed.</li>
+    </ul>
+  </aside>
+</main>
+<footer>Original game · no build step · add <code>?seed=1234</code> or <code>?battle=2</code> to the URL</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
